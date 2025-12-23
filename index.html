@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Explorer — Interactive Solar System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-content">
+            <h1 class="app-title">Planet Explorer</h1>
+            <div class="controls-group">
+                <button id="playPauseBtn" class="control-btn" aria-label="Play/Pause animation" title="Play/Pause">
+                    <span class="icon">⏸</span>
+                </button>
+                <div class="speed-control">
+                    <label for="speedSlider" class="sr-only">Animation Speed</label>
+                    <input type="range" id="speedSlider" min="0.25" max="4" step="0.25" value="1" aria-label="Animation Speed">
+                    <span class="speed-value" id="speedValue">1x</span>
+                </div>
+                <button id="themeToggle" class="control-btn" aria-label="Toggle theme" title="Toggle Light/Dark">
+                    <span class="icon">🌙</span>
+                </button>
+                <button id="orbitsToggle" class="control-btn" aria-label="Toggle orbit paths" title="Show/Hide Orbits">
+                    <span class="icon">○</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+        <!-- Solar System Viewport -->
+        <div class="solar-viewport" id="solarViewport" role="application" aria-label="Interactive Solar System">
+            <div class="stars-background" aria-hidden="true"></div>
+            
+            <!-- Orbit Paths (optional overlay) -->
+            <svg class="orbits-overlay" id="orbitsOverlay" aria-hidden="true">
+                <!-- Orbits will be drawn here -->
+            </svg>
+
+            <!-- Solar System Container -->
+            <div class="solar-system" id="solarSystem">
+                <!-- Sun -->
+                <div class="celestial-body sun" 
+                     id="sun" 
+                     role="button" 
+                     tabindex="0"
+                     aria-label="Sun - Click to view details"
+                     data-body="sun">
+                    <div class="body-glow"></div>
+                    <span class="body-label">Sun</span>
+                </div>
+
+                <!-- Planets will be dynamically inserted here -->
+            </div>
+
+            <!-- Zoomed View Overlay -->
+            <div class="zoomed-overlay" id="zoomedOverlay" role="dialog" aria-labelledby="zoomedTitle" aria-hidden="true">
+                <button class="back-btn" id="backBtn" aria-label="Return to full system view">
+                    ← Back
+                </button>
+                <div class="zoomed-content" id="zoomedContent"></div>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <aside class="info-panel" id="infoPanel" role="complementary" aria-label="Planet Information">
+            <div class="info-panel-content">
+                <div class="info-placeholder">
+                    <p>Click on any planet to view detailed information</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="accessibility-controls">
+                <label for="fontSizeSlider" class="accessibility-label">Font Size:</label>
+                <input type="range" id="fontSizeSlider" min="0.8" max="1.5" step="0.1" value="1" aria-label="Font Size">
+                <button id="reduceMotionBtn" class="accessibility-btn" aria-label="Reduce motion">
+                    Reduce Motion
+                </button>
+            </div>
+            <p class="educational-note">
+                This is an educational simulation. Planet sizes, distances, and orbital periods are scaled for visualization and are not to scale with actual astronomical distances.
+            </p>
+            <div class="footer-links">
+                <button id="quizBtn" class="footer-btn">Quiz Mode</button>
+                <button id="dataToggleBtn" class="footer-btn">Toggle: Real Data</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quiz Modal -->
+    <div class="modal" id="quizModal" role="dialog" aria-labelledby="quizTitle" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="quizTitle">Planet Quiz</h2>
+                <button class="modal-close" id="quizCloseBtn" aria-label="Close quiz">×</button>
+            </div>
+            <div class="modal-body" id="quizBody">
+                <!-- Quiz content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
